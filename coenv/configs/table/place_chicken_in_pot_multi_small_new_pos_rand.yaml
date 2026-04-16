@@ -1,0 +1,354 @@
+task_name: PlaceChickenInPotMulti
+scene:
+  name: Table
+  assets:
+  - name: table
+    file_path: assets/scenes/table/table_clean.glb
+    collision:
+      type: box
+      pos:
+        p:
+        - 0
+        - 0
+        - 0.45982145
+        half_size:
+        - 3.0225
+        - 1.51125
+        - 0.45982145
+    pos:
+      ppos:
+        p:
+        - -0.12
+        - 0.0
+        - -0.9196429
+        q:
+        - 0.0
+        - 0.0
+        - 1.5707963268
+      randp_scale:
+      - 0.0
+      - 0.0
+      - 0.0
+      randq_scale:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    scale:
+    - 4.375
+    - 4.375
+    - 1.75
+  env:
+    floor_width: 100
+objects:
+- name: pot
+  file_path: assets/objects/pot_annotated/mobility.urdf
+  annotation_path: assets/objects/pot_annotated/model_data.json
+  scale: 0.15
+  density: 1
+  pos:
+    ppos:
+      p:
+      - 0.347736567953
+      - -0.0109104511286
+      - 0.08
+      q:
+      - 0.0
+      - 0.0
+      - 0.0
+    qpos:
+    - 0.732
+    - 0.007
+    - -0.009
+    - 0.681
+    randp_scale:
+    - 0.0
+    - 0
+    - 0.0
+    randq_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+- name: chicken1
+  file_path: assets/objects/cucumber/cucumberA.glb
+  material:
+    type: sapien.pysapien.physx.PhysxMaterial
+    params:
+      static_friction: 0.6
+      dynamic_friction: 0.4
+      restitution: 0.1
+  visual:
+    filename: assets/objects/cucumber/cucumberA.glb
+    scale:
+    - 0.05
+    - 0.05
+    - 0.05
+  collision:
+    type: convex
+    filename: assets/objects/cucumber/cucumberA.glb
+    scale:
+    - 0.05
+    - 0.05
+    - 0.05
+  pos:
+    ppos:
+      p:
+      - 0.302183391481
+      - 0.262552690244
+      - 0.0154546
+    qpos:
+    - 0.715429560833
+    - -0.00536508822741
+    - -0.0152189433169
+    - -0.698498491823
+    randp_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    randq_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+  mass_params:
+    mass: 0.1
+    cmass_local_pose:
+    - 0.0
+    - 0.0
+    - 0.0
+    inertia:
+    - 0.0
+    - 0.0
+    - 0.0
+- name: chicken2
+  file_path: assets/objects/cucumber/cucumberB.glb
+  material:
+    type: sapien.pysapien.physx.PhysxMaterial
+    params:
+      static_friction: 0.6
+      dynamic_friction: 0.4
+      restitution: 0.1
+  visual:
+    filename: assets/objects/cucumber/cucumberB.glb
+    scale:
+    - 0.05
+    - 0.05
+    - 0.05
+  collision:
+    type: convex
+    filename: assets/objects/cucumber/cucumberB.glb
+    scale:
+    - 0.05
+    - 0.05
+    - 0.05
+  pos:
+    ppos:
+      p:
+      - 0.305266575965
+      - -0.269676490397
+      - 0.0167915
+    qpos:
+    - 0.719775948204
+    - -0.00526998052745
+    - -0.0152521379686
+    - -0.694018864282
+    randp_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    randq_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+  mass_params:
+    mass: 0.1
+    cmass_local_pose:
+    - 0.0
+    - 0.0
+    - 0.0
+    inertia:
+    - 0.0
+    - 0.0
+    - 0.0
+agents:
+- robot_uid: piper-0
+  pos:
+    ppos:
+      p:
+      - 0.05
+      - -0.25
+      - 0
+      q:
+      - 0.0
+      - 0.0
+      - 0
+    qpos:
+    - 0.0
+    - 1.66
+    - -1.37
+    - 0.0
+    - 1.22
+    - -0.18
+    - 1.0
+    - 1.0
+    randp_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    randq_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+- robot_uid: piper-1
+  pos:
+    ppos:
+      p:
+      - 0.05
+      - 0.25
+      - 0
+      q:
+      - 0.0
+      - 0.0
+      - 0
+    qpos:
+    - 0.0
+    - 1.66
+    - -1.37
+    - 0.0
+    - 1.22
+    - -0.18
+    - 1.0
+    - 1.0
+    randp_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    randq_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+- robot_uid: panda-0
+  pos:
+    ppos:
+      p:
+      - 0.86
+      - 0
+      - 0.0
+      q:
+      - 0.0
+      - 0.0
+      - 3.1415926536
+    qpos:
+    - 0.0
+    - 0.0
+    - 0.0
+    - -1.5708
+    - 0.0
+    - 1.5708
+    - 0.7854
+    - 0.04
+    - 0.04
+    randp_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    randq_scale:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+cameras:
+  sensor:
+  - uid: head_camera_agent0
+    pose:
+      type: look_at
+      params:
+      - - 0.0
+        - -0.4
+        - 0.6
+      - - 0.0
+        - 0.0
+        - 0.1
+    width: 320
+    height: 240
+    fov: 1.5707963268
+    near: 0.01
+    far: 10
+  - uid: head_camera_agent1
+    pose:
+      type: look_at
+      params:
+      - - 0.0
+        - 0.4
+        - 0.6
+      - - 0.0
+        - 0.0
+        - 0.1
+    width: 320
+    height: 240
+    fov: 1.5707963268
+    near: 0.01
+    far: 10
+  - uid: head_camera_agent2
+    pose:
+      type: look_at
+      params:
+      - - 0.7
+        - 0.0
+        - 0.5
+      - - 0.0
+        - 0.0
+        - 0.1
+    width: 320
+    height: 240
+    fov: 1.5707963268
+    near: 0.01
+    far: 10
+  - uid: head_camera_global
+    pose:
+      type: look_at
+      params:
+      - - 0.0
+        - 0.0
+        - 1.5
+      - - 0.0
+        - 0.0
+        - 0.1
+    width: 320
+    height: 240
+    fov: 1.5707963268
+    near: 0.01
+    far: 10
+  human_render:
+  - uid: render_camera
+    pose:
+      type: look_at
+      params:
+      - - 1.2
+        - 1.2
+        - 0.8
+      - - 0.0
+        - 0.0
+        - 0.2
+    width: 1920
+    height: 1080
+    fov: 1.2
+    near: 0.01
+    far: 100

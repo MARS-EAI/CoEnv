@@ -1,0 +1,88 @@
+task_name: DualFrankaPassCylinder
+scene:
+  name: Table
+  primitives: []
+  assets:
+    - name: table
+      # 注意：如果这里加载失败且文件内容像 "version https://git-lfs..."，
+      # 说明你需要 git lfs pull 拉取真实的 glb 资源。
+      file_path: assets/scenes/table/table_clean.glb
+      collision:
+        type: box
+        pos:
+          p: [0, 0, 0.45982145]
+          half_size: [3.0225, 1.51125, 0.45982145]
+      pos:
+        ppos:
+          p: [-0.12, 0., -0.9196429]
+          q: [0., 0., 1.5707963268]
+        randp_scale: [0., 0., 0.]
+        randq_scale: [0., 0., 0., 0.]
+      scale: [4.375, 4.375, 1.75]
+  env:
+    floor_width: 100
+
+objects:
+  -
+    name: cylinder
+    file_path: assets/objects/graduated_cylinder/graduated_cylinder.glb
+    pos:
+      ppos:
+        # 与抓足球任务保持同一摆放区域（桌面中上方）
+        p: [0.56442, 0.63796, 0.0716497]
+        q: [0, 0, 0]
+      qpos: [0.718347, 0.695623, 0.00619466, 0.00697133]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0.]
+    material:
+      type: sapien.pysapien.physx.PhysxMaterial
+      params:
+        static_friction: 0.5
+        dynamic_friction: 0.4
+        restitution: 0.1
+    visual:
+      filename: assets/objects/graduated_cylinder/graduated_cylinder.glb
+      # 如果量筒尺寸不合适（太大/太小），改这里的 scale
+      scale: [0.1042, 0.112, 0.102]
+    mass_params:
+      mass: 0.02
+      cmass_local_pose: [0., 0., 0.]
+      inertia: [0.00, 0.001, 0]
+    collision:
+      type: convex
+      filename: assets/objects/graduated_cylinder/graduated_cylinder.glb
+      scale: [0.1042, 0.112, 0.102]
+
+agents:
+  -
+    robot_uid: panda-0
+    pos:
+      ppos:
+        p: [0.41, 0, 0.]
+        q: [0., 0., 1.5707963268]
+      qpos: [0., -0.7854, 0., -2.3562, 0., 2.3562, 0.7854, 0.04, 0.04]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0., 0.]
+  -
+    robot_uid: panda-1
+    pos:
+      ppos:
+        p: [-0.41, 0, 0.]
+        q: [0., 0., 1.5707963268]
+      qpos: [0., -0.7854, 0., -2.3562, 0., 2.3562, 0.7854, 0.04, 0.04]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0., 0.]
+
+cameras:
+  sensor: []
+  human_render:
+    -
+      uid: render_camera
+      pose:
+        type: look_at
+        params: [[1.2, 0.8, 0.6], [0.0, 0.35, 0.1]]
+      width: 1920
+      height: 1080
+      fov: 1
+      near: 0.01
+      far: 10

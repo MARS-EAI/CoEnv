@@ -1,0 +1,164 @@
+task_name: CleanBox
+scene:
+  name: Table
+  assets: 
+    - name: table
+      file_path: assets/scenes/table/table_clean.glb
+      collision:
+        type: box
+        pos:
+          p: [0, 0, 0.45982145]
+          half_size: [3.0225, 1.51125, 0.45982145]
+      pos: 
+        ppos:
+          p: [-0.12, 0., -0.9196429]
+          q: [0., 0., 1.5707963268]
+        randp_scale: [0., 0., 0.]
+        randq_scale: [0., 0., 0., 0.]
+      scale: [4.375, 4.375, 1.75]
+  env:
+    floor_width: 100
+    
+objects:
+  # 长盒子 - 放在场景中间
+  -
+    name: long_box
+    file_path: assets/objects/long_box/long_box.glb
+    material: 
+      type: sapien.pysapien.physx.PhysxMaterial
+      params:
+        static_friction: 1
+        dynamic_friction: 1
+        restitution: 0.1
+    visual:
+      filename: assets/objects/long_box/long_box.glb
+      scale: [0.3, 0.293, 0.168]
+    collision:
+      type: convex
+      filename: assets/objects/long_box/long_box.glb
+      scale: [0.3, 0.293, 0.168]
+    pos:
+      ppos:
+        p: [0.399144, 2.92442e-05, 0.0152758]
+      qpos: [0.706738, -0.0204135, -0.0218516, 0.706843]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0.]
+    mass_params:
+      mass: 0.05
+      cmass_local_pose: [0., 0., 0.]
+      inertia: [0.01, 0.01, 0.0]
+
+  # 刷子 - 放在右侧
+  -
+    name: brush
+    file_path: assets/objects/brush/brush.glb
+    material: 
+      type: sapien.pysapien.physx.PhysxMaterial
+      params:
+        static_friction: 0.6
+        dynamic_friction: 0.4
+        restitution: 0.1
+    visual:
+      filename: assets/objects/brush/brush.glb
+      scale: [0.11, 0.11, 0.11]
+    collision:
+      type: convex
+      filename: assets/objects/brush/brush.glb
+      scale: [0.11, 0.11, 0.11]
+    pos:
+      ppos:
+        p: [0.552279, 0.366121, 0.0189949]
+      qpos: [0.00678513, -0.581357, 0.810889, 0.066611]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0.]
+    mass_params:
+      mass: 0.3
+      cmass_local_pose: [0., 0., 0.]
+      inertia: [0.0, 0.0, 0.0]
+
+agents:
+  -
+    robot_uid: piper-0
+    pos:
+      ppos:
+        p: [0., -0.25, 0]
+        q: [0., 0., 0]
+      qpos: [0.0, 1.66, -1.37, 0.0, 1.22, -0.18, 1.0, 1.0]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0.]
+  -
+    robot_uid: piper-1
+    pos:
+      ppos:
+        p: [0., 0.25, 0]
+        q: [0., 0., 0]
+      qpos: [0.0, 1.66, -1.37, 0.0, 1.22, -0.18, 1.0, 1.0]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0.]
+  - 
+    robot_uid: panda-0
+    pos:
+      ppos:
+        p: [0.86, 0, 0.]
+        q: [0., 0., 3.1415926536]
+      qpos: [0.0, 0.0, 0.0, -1.5708, 0.0, 1.5708, 0.7854, 0.04, 0.04]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0., 0.]
+
+cameras:
+  sensor:
+    - 
+      uid: head_camera_agent0
+      pose:
+        type: look_at
+        params: [[0.0, -0.4, 0.6], [0.0, 0.0, 0.1]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.01
+      far: 10
+    
+    - 
+      uid: head_camera_agent1
+      pose:
+        type: look_at
+        params: [[0.0, 0.4, 0.6], [0.0, 0.0, 0.1]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.01
+      far: 10
+    
+    - 
+      uid: head_camera_agent2
+      pose:
+        type: look_at
+        params: [[0.7, 0.0, 0.5], [0.0, 0.0, 0.1]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.01
+      far: 10
+    
+    - 
+      uid: head_camera_global
+      pose:
+        type: look_at
+        params: [[0.0, 0.0, 1.5], [0.0, 0.0, 0.1]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.01
+      far: 10
+      
+  human_render:
+    - 
+      uid: render_camera
+      pose:
+        type: look_at
+        params: [[1.2, 1.2, 0.8], [0.0, 0.0, 0.2]]
+      width: 1920
+      height: 1080
+      fov: 1.2
+      near: 0.01
+      far: 100

@@ -1,0 +1,147 @@
+task_name: PlaceCubeInCupPiper
+scene:
+  name: Table
+  primitives:
+    - name: cube
+      builder: mani_skill.utils.building.actors.build_cube
+      params:
+        half_size: 0.02
+        color: [0.7333333333, 0.4549019608, 0.6862745098, 1.]
+        name: cube
+        initial_pose:
+          p: [0.4, 0.0, 0.02]
+      pos:
+        ppos:
+          p: [0.4, 0.0, 0.02]
+        qpos: [0.751475, -5.48322e-06, -4.62414e-06, 0.659761]
+        randp_scale: [0.05, 0.05, 0.]
+        randq_scale: [0., 0., 0., 0.]
+        random_quaternions: [1, 1, 0]
+  assets: 
+    - name: table
+      file_path: assets/scenes/table/table.glb
+      collision:
+        type: box
+        pos:
+          p: [0, 0, 0.45982145]
+          half_size: [3.0225, 1.51125, 0.45982145]
+      pos: 
+        ppos:
+          p: [-0.12, 0., -0.9196429]
+          q: [0., 0., 1.5707963268]
+        randp_scale: [0., 0., 0.]
+        randq_scale: [0., 0., 0., 0.]
+      scale: [4.375, 4.375, 1.75]
+  env:
+    floor_width: 100
+    
+objects:
+  -
+    name: cup
+    file_path: assets/objects/teamug_annotated/teamugobj.obj
+    annotation_path: assets/objects/teamug_annotated/models.json
+    pos:
+      ppos:
+        p: [0.2, 0.3, 0.16]
+        q: [0, 0, 0]
+      qpos: [0.7071, 0.7071, 0., 0.]
+      randp_scale: [0.05, 0.05, 0.]
+      randq_scale: [0., 0., 0., 0.]
+    material: 
+      type: sapien.pysapien.physx.PhysxMaterial
+      params:
+        static_friction: 0.3
+        dynamic_friction: 0.2
+        restitution: 0.1
+    visual:
+      filename: assets/objects/teamug_annotated/teamugobj.obj
+      scale: [0.13, 0.13, 0.13]
+    mass_params:
+      mass: 1.2
+      cmass_local_pose: [0., 0., 0.]
+      inertia: [0.01, 0.01, 0.01]
+    collision:
+      type: nonconvex
+      filename: assets/objects/teamug_annotated/teamugobj.obj
+      scale: [0.13, 0.13, 0.13]
+
+agents:
+  # Piper-0: 左侧
+  -
+    robot_uid: piper-0
+    pos:
+      ppos:
+        p: [0., -0.4, 0]
+        q: [0., 0., 0]
+      qpos: [0., 0., 0., -1.57, 0., 1.57, 0.0, 0.0]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0.]
+  
+  # Piper-1: 右侧
+  -
+    robot_uid: piper-1
+    pos:
+      ppos:
+        p: [0., 0.4, 0]
+        q: [0., 0., 0]
+      qpos: [0., 0., 0., -1.57, 0., 1.57, 0.0, 0.0]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0.]
+  
+  # Panda (Franka): 后方中央，面向前方
+  - 
+    robot_uid: panda-2
+    pos:
+      ppos:
+        p: [0.65, 0, 0.]
+        q: [0., 0., 3.1415926536]  # 180度，面向前方
+      # Franka 垂直向下姿态（立起来）
+      # Joint positions: [J1, J2, J3, J4, J5, J6, J7, gripper_left, gripper_right]
+      # J1=0 (base), J2=-1.0 (shoulder up), J3=0, J4=-2.7 (elbow), J5=0, J6=1.7 (wrist), J7=0.785
+      qpos: [0., -1.0, 0., -2.7, 0., 1.7, 0.785, 0.04, 0.04]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0., 0.]
+
+cameras:
+  sensor:
+    - 
+      uid: head_camera_agent0
+      pose:
+        type: pose
+        params: [[-0.175483, -0.0381683, 0.513955], [0.93139, 0.00294971, 0.363933, -0.00753844]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.1
+      far: 10
+    - 
+      uid: head_camera_agent1
+      pose:
+        type: pose
+        params: [[0.878113, 0.522385, 0.360271], [0.18917, 0.235531, 0.0467724, -0.95213]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.1
+      far: 10
+    - 
+      uid: head_camera_global
+      pose:
+        type: pose
+        params: [[1.2, 0.0, 0.8], [0.0060643, -0.556816, 0.00406529, 0.830604]]
+      width: 320
+      height: 240
+      fov: 1.5707963268
+      near: 0.1
+      far: 10
+  human_render:
+    - 
+      uid: render_camera
+      pose:
+        type: look_at
+        params: [[1.2, 0.8, 0.8], [0.3, 0.0, 0.2]]  # 从侧后方观察全局
+      width: 1920
+      height: 1080
+      fov: 1
+      near: 0.01
+      far: 10

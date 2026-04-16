@@ -1,0 +1,85 @@
+task_name: DualFrankaGraspBall
+scene:
+  name: Table
+  primitives: []
+  assets: 
+    - name: table
+      file_path: assets/scenes/table/table_clean.glb
+      collision:
+        type: box
+        pos:
+          p: [0, 0, 0.45982145]
+          half_size: [3.0225, 1.51125, 0.45982145]
+      pos: 
+        ppos:
+          p: [-0.12, 0., -0.9196429]
+          q: [0., 0., 1.5707963268]
+        randp_scale: [0., 0., 0.]
+        randq_scale: [0., 0., 0., 0.]
+      scale: [4.375, 4.375, 1.75]
+  env:
+    floor_width: 100
+
+objects:
+  -
+    name: ball
+    file_path: assets/objects/ball/Ball.obj
+    annotation_path: assets/objects/ball/model_data.json
+    pos:
+      ppos:
+        p: [0, 0.53, 0.05]
+        q: [0, 0, 0]
+      qpos: [1, 0, 0, 0]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0.]
+    material: 
+      type: sapien.pysapien.physx.PhysxMaterial
+      params:
+        static_friction: 0.5
+        dynamic_friction: 0.4
+        restitution: 0.1
+    visual:
+      filename: assets/objects/ball/Ball.obj
+      scale: [0.1033, 0.1033, 0.1033]
+    mass_params:
+      mass: 0.1
+      cmass_local_pose: [0., 0., 0.]
+      inertia: [0.001, 0.001, 0.001]
+    collision:
+      type: convex
+      filename: assets/objects/ball/Ball.obj
+      scale: [0.1033, 0.1033, 0.1033]
+
+agents:
+  -
+    robot_uid: panda-0
+    pos:
+      ppos:
+        p: [0.41, 0, 0.]
+        q: [0., 0., 1.5707963268]
+      qpos: [0., -0.7854, 0., -2.3562, 0., 2.3562, 0.7854, 0.04, 0.04]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0., 0.]
+  -
+    robot_uid: panda-1
+    pos:
+      ppos:
+        p: [-0.41, 0, 0.]
+        q: [0., 0., 1.5707963268]
+      qpos: [0., -0.7854, 0., -2.3562, 0., 2.3562, 0.7854, 0.04, 0.04]
+      randp_scale: [0., 0., 0.]
+      randq_scale: [0., 0., 0., 0., 0., 0., 0., 0., 0.]
+
+cameras:
+  sensor: []
+  human_render:
+    - 
+      uid: render_camera
+      pose:
+        type: look_at
+        params: [[1.2, 0.8, 0.6], [0.0, 0.35, 0.1]]
+      width: 1920
+      height: 1080
+      fov: 1
+      near: 0.01
+      far: 10

@@ -1,0 +1,9 @@
+from .three_robots_stack_cube import solve as solveThreeRobotsStackCube
+from .place_food import solve as solvePlaceFood
+from .place_cube_in_cup import solve as solvePlaceCubeInCup
+from .take_photo import solve as solveTakePhoto
+from .long_pipeline_delivery import solve as solveLongPipelineDelivery
+from .strike_cube_hard import solve as solveStrikeCubeHard
+from .three_robots_place_shoes import solve as solveThreeRobotsPlaceShoes
+from .four_robots_stack_cube import solve as solveFourRobotsStackCube
+from .test_openloop_primitives import solve as solveTestOpenLoopPrimitives

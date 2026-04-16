@@ -1,0 +1,121 @@
+{
+    "center": [
+        -1.0542605000000351,
+        0.048616999999999695,
+        0.12036150000019262
+    ],
+    "extents": [
+        1935.6160890000003,
+        8.47857223437236,
+        2174.179199
+    ],
+    "scale": [
+        0.13,
+        0.13,
+        0.13
+    ],
+    "target_pose": [
+        [
+            [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ]
+    ],
+    "contact_points_pose": [
+        [
+            [
+                1.0,
+                0.0,
+                0.0,
+                -0.8
+            ],
+            [
+                0.0,
+                1.0,
+                0.0,
+                0.1
+            ],
+            [
+                -0.0,
+                0.0,
+                1.0,
+                1.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ]
+    ],
+    "transform_matrix": [
+        [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+        ],
+        [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+        ]
+    ],
+    "functional_matrix": [],
+    "orientation_point": [],
+    "contact_points_group": [
+        [
+            0
+        ]
+    ],
+    "contact_points_mask": [
+        true
+    ],
+    "contact_points_discription": [
+        "Grasping the side of the cup."
+    ],
+    "target_point_discription": [
+        "The center of the object."
+    ],
+    "functional_point_discription": [
+        ""
+    ],
+    "orientation_point_discription": [
+        ""
+    ]
+}
